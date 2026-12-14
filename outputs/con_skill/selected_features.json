@@ -1,0 +1,83 @@
+{
+  "structural_features": [
+    "digit_count",
+    "has_phone_or_code",
+    "char_len",
+    "upper_ratio",
+    "word_count",
+    "has_currency",
+    "non_ascii_count",
+    "exclamation_count"
+  ],
+  "approved_ngrams": [
+    "txt",
+    "claim",
+    "free",
+    "www",
+    "mobile",
+    "prize",
+    "uk",
+    "service",
+    "stop",
+    "reply",
+    "tone",
+    "urgent",
+    "nokia",
+    "win",
+    "guaranteed",
+    "ringtone",
+    "com",
+    "cash",
+    "text",
+    "tones",
+    "landline",
+    "contact",
+    "awarded",
+    "won",
+    "video",
+    "customer",
+    "collection",
+    "dating",
+    "http",
+    "apply",
+    "award"
+  ],
+  "excluded_ngrams": [
+    {
+      "term": "150p",
+      "reason": "Tarifa específica de mensajes premium obsoleta y específica de campaña"
+    },
+    {
+      "term": "18",
+      "reason": "Restricción de edad específica de contenido comercial particular"
+    },
+    {
+      "term": "50",
+      "reason": "Número o valor monetario específico de una oferta concreta"
+    },
+    {
+      "term": "16",
+      "reason": "Número o edad específica de campaña publicitaria particular"
+    },
+    {
+      "term": "тб1",
+      "reason": "Ruido por error de encoding del dataset original"
+    },
+    {
+      "term": "cs",
+      "reason": "Abreviatura ambigua / código específico de servicio con bajo valor generalizable"
+    },
+    {
+      "term": "150ppm",
+      "reason": "Tarifa específica obsoleta (150 pence per minute) sujeta a temporalidad"
+    },
+    {
+      "term": "тб1000",
+      "reason": "Ruido por error de encoding del dataset original"
+    },
+    {
+      "term": "000",
+      "reason": "Número aislado sin contexto semántico robusto (mejor capturado por structural_features)"
+    }
+  ]
+}
