@@ -1,6 +1,6 @@
 # Automatización de Feature Selection con Agent Skills (SMS Spam)
 
-Trabajo Práctico Final — Consigna 3: Automatización de una fase del pipeline de Machine Learning combinando **Skill (`SKILL.md`) + Script determinista en Python**, ejecutado con **VS Code + Cline + Gemini (`gemini-3.5-flash-lite`)**.
+Trabajo Práctico Final — Grupo 5: Clara Murillo, Juan Ignacio Sampedro y Juan Cruz Muñóz - Consigna 3: Automatización de una fase del pipeline de Machine Learning combinando **Skill (`SKILL.md`) + Script determinista en Python**, ejecutado con **VS Code + Cline + Gemini (`gemini-3.5-flash-lite`)**.
 
 ## Entorno
 
