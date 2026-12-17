@@ -6,6 +6,27 @@
 
 ---
 
+## Introducción y Contexto
+
+En los flujos tradicionales de Ciencia de Datos en notebooks, decisiones clave como qué variables conservar, cómo evitar *data leakage* o qué tokens descartar por ruido suelen quedar como conocimiento tácito difícil de reproducir. Este trabajo retoma el problema de **clasificación de mensajes SMS (`ham` vs. `spam`)** trabajado previamente en la diplomatura (**TP4 de Clasificación de Texto**) para automatizar específicamente la etapa de **selección de características (*Feature Selection*)** mediante una **Agent Skill** acoplada a una biblioteca Python determinista.
+
+### Origen y características del dataset
+
+Los datos (`data/jsons-spam.zip`) provienen de la versión en archivos JSON del *UCI SMS Spam Collection* utilizada en la cátedra: **5.572 archivos `.json`** individuales donde cada registro tiene dos claves:
+* `v1`: etiqueta de clase (`ham` o `spam`).
+* `v2`: texto crudo del mensaje SMS.
+
+El dataset presenta tres desafíos típicos de datos reales que condicionan el diseño del pipeline:
+1. **Duplicados exactos:** existen **403 mensajes repetidos** por texto (`v2`), que deben eliminarse en orden determinista antes de particionar para evitar *data leakage* entre `train` y `test`.
+2. **Desbalanceo de clases:** tras deduplicar quedan **5.169 mensajes únicos** (`653` spam y `4.516` ham; **`12,63%` de spam**). En este escenario, *Accuracy* por sí sola resulta engañosa y se requiere partición estratificada junto con métricas como **F1-Score (Spam)**, **Recall (Spam)** y **Recall (Ham)** (control de falsos positivos sobre mensajes legítimos).
+3. **Artefactos de *encoding* (mojibake):** los símbolos de libra esterlina (`£`) del corpus original aparecen corrompidos como `тБ` en los JSON, contaminando tanto el vocabulario de n-gramas (`тб1`) como conteos de caracteres no-ASCII (`non_ascii_count`).
+
+### Objetivo del trabajo
+
+Evaluar si encapsular la etapa de *Feature Selection* en una **Agent Skill (`SKILL.md` + scripts deterministas + validador de contrato)** mejora la reproducibilidad, la calidad de las features seleccionadas y el rendimiento de los clasificadores frente a tres referencias: el **pipeline manual del TP4**, un **filtro estadístico puro sin LLM** y el **mismo agente ejecutando la tarea sin la skill**.
+
+---
+
 ## Arquitectura del Repositorio
 
 El proyecto separa el contexto permanente, el procedimiento bajo demanda y el cálculo determinista en capas versionadas:
