@@ -1,0 +1,518 @@
+{
+  "dataset_summary": {
+    "raw_messages": 5572,
+    "duplicates_removed": 403,
+    "total_unique_messages": 5169,
+    "spam_count_total": 653,
+    "ham_count_total": 4516,
+    "spam_ratio_total": 0.1263,
+    "split_policy": {
+      "test_size": 0.4,
+      "split_seed": 20,
+      "stratified": true,
+      "selection_scope": "train_only"
+    },
+    "train_messages": 3101,
+    "test_messages_held_out": 2068,
+    "train_spam_count": 392,
+    "train_ham_count": 2709,
+    "train_spam_ratio": 0.1264,
+    "total_candidate_ngrams": 1151,
+    "mi_threshold": 0.01,
+    "top_k_requested": 40
+  },
+  "encoding_diagnostics": {
+    "spam": {
+      "messages_total": 392,
+      "messages_with_non_ascii": 129,
+      "non_ascii_msg_rate": 0.3291,
+      "valid_currency_counts": {
+        "$": 2,
+        "£": 0,
+        "€": 0
+      },
+      "top_non_ascii_chars": [
+        {
+          "char": "т",
+          "codepoint": "U+0442",
+          "count": 163
+        },
+        {
+          "char": "Б",
+          "codepoint": "U+0411",
+          "count": 160
+        },
+        {
+          "char": "Ѕ",
+          "codepoint": "U+0405",
+          "count": 3
+        },
+        {
+          "char": "█",
+          "codepoint": "U+2588",
+          "count": 3
+        },
+        {
+          "char": "¤",
+          "codepoint": "U+00A4",
+          "count": 2
+        },
+        {
+          "char": "┴",
+          "codepoint": "U+2534",
+          "count": 2
+        }
+      ],
+      "top_non_ascii_sequences_by_msg": [
+        {
+          "sequence": "тБ",
+          "message_count": 126
+        },
+        {
+          "sequence": "Ѕ█¤",
+          "message_count": 2
+        },
+        {
+          "sequence": "т┴",
+          "message_count": 1
+        },
+        {
+          "sequence": "тм",
+          "message_count": 1
+        },
+        {
+          "sequence": "Ѕ█ф",
+          "message_count": 1
+        }
+      ]
+    },
+    "ham": {
+      "messages_total": 2709,
+      "messages_with_non_ascii": 143,
+      "non_ascii_msg_rate": 0.0528,
+      "valid_currency_counts": {
+        "$": 8,
+        "£": 0,
+        "€": 0
+      },
+      "top_non_ascii_chars": [
+        {
+          "char": "╠",
+          "codepoint": "U+2560",
+          "count": 115
+        },
+        {
+          "char": "Ѕ",
+          "codepoint": "U+0405",
+          "count": 41
+        },
+        {
+          "char": "█",
+          "codepoint": "U+2588",
+          "count": 41
+        },
+        {
+          "char": "т",
+          "codepoint": "U+0442",
+          "count": 33
+        },
+        {
+          "char": "¤",
+          "codepoint": "U+00A4",
+          "count": 31
+        },
+        {
+          "char": "э",
+          "codepoint": "U+044D",
+          "count": 22
+        }
+      ],
+      "top_non_ascii_sequences_by_msg": [
+        {
+          "sequence": "╠¤",
+          "message_count": 28
+        },
+        {
+          "sequence": "Ѕ█э",
+          "message_count": 17
+        },
+        {
+          "sequence": "тН",
+          "message_count": 16
+        },
+        {
+          "sequence": "Ѕ█",
+          "message_count": 11
+        },
+        {
+          "sequence": "Ѕ█м",
+          "message_count": 5
+        }
+      ]
+    }
+  },
+  "structural_features": [
+    {
+      "feature": "digit_count",
+      "description": "Cantidad total de dígitos numéricos (0-9).",
+      "mutual_info": 0.2879,
+      "passes_mi_threshold": true,
+      "mean_spam": 15.737,
+      "mean_ham": 0.303
+    },
+    {
+      "feature": "has_phone_or_code",
+      "description": "Presencia de secuencias de 5 o más dígitos (teléfonos o shortcodes).",
+      "mutual_info": 0.2425,
+      "passes_mi_threshold": true,
+      "mean_spam": 0.76,
+      "mean_ham": 0.001
+    },
+    {
+      "feature": "upper_ratio",
+      "description": "Proporción de letras en mayúscula respecto al largo del mensaje.",
+      "mutual_info": 0.1457,
+      "passes_mi_threshold": true,
+      "mean_spam": 0.114,
+      "mean_ham": 0.058
+    },
+    {
+      "feature": "char_len",
+      "description": "Longitud total del mensaje en caracteres.",
+      "mutual_info": 0.1446,
+      "passes_mi_threshold": true,
+      "mean_spam": 139.015,
+      "mean_ham": 69.861
+    },
+    {
+      "feature": "word_count",
+      "description": "Cantidad de palabras separadas por espacios.",
+      "mutual_info": 0.1079,
+      "passes_mi_threshold": true,
+      "mean_spam": 23.788,
+      "mean_ham": 13.987
+    },
+    {
+      "feature": "non_ascii_count",
+      "description": "Cantidad de caracteres fuera de ASCII (ord(c) > 127); auditar posible mojibake.",
+      "mutual_info": 0.0539,
+      "passes_mi_threshold": true,
+      "mean_spam": 0.855,
+      "mean_ham": 0.121
+    },
+    {
+      "feature": "exclamation_count",
+      "description": "Cantidad de signos de exclamación (!).",
+      "mutual_info": 0.0433,
+      "passes_mi_threshold": true,
+      "mean_spam": 0.704,
+      "mean_ham": 0.181
+    },
+    {
+      "feature": "has_url",
+      "description": "Presencia de URLs o referencias web (http, https, www., .com, .co.uk, .net).",
+      "mutual_info": 0.0419,
+      "passes_mi_threshold": true,
+      "mean_spam": 0.186,
+      "mean_ham": 0.002
+    },
+    {
+      "feature": "question_count",
+      "description": "Cantidad de signos de interrogación (?).",
+      "mutual_info": 0.005,
+      "passes_mi_threshold": false,
+      "mean_spam": 0.242,
+      "mean_ham": 0.301
+    },
+    {
+      "feature": "has_currency",
+      "description": "Presencia de símbolos monetarios UTF-8 válidos ($, £, €).",
+      "mutual_info": 0.0024,
+      "passes_mi_threshold": false,
+      "mean_spam": 0.005,
+      "mean_ham": 0.003
+    }
+  ],
+  "top_ngrams_chi2": [
+    {
+      "term": "txt",
+      "chi2_score": 94.85,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.1913,
+      "ham_doc_rate": 0.003
+    },
+    {
+      "term": "www",
+      "chi2_score": 84.79,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.1327,
+      "ham_doc_rate": 0.0004
+    },
+    {
+      "term": "prize",
+      "chi2_score": 82.95,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.1276,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "claim",
+      "chi2_score": 79.67,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.1327,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "free",
+      "chi2_score": 75.08,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.2168,
+      "ham_doc_rate": 0.0122
+    },
+    {
+      "term": "mobile",
+      "chi2_score": 74.4,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.1556,
+      "ham_doc_rate": 0.0033
+    },
+    {
+      "term": "uk",
+      "chi2_score": 63.16,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0842,
+      "ham_doc_rate": 0.0004
+    },
+    {
+      "term": "stop",
+      "chi2_score": 61.96,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.1531,
+      "ham_doc_rate": 0.007
+    },
+    {
+      "term": "150p",
+      "chi2_score": 61.0,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0969,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "service",
+      "chi2_score": 60.1,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0791,
+      "ham_doc_rate": 0.0004
+    },
+    {
+      "term": "text",
+      "chi2_score": 53.66,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.1505,
+      "ham_doc_rate": 0.01
+    },
+    {
+      "term": "18",
+      "chi2_score": 52.9,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0765,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "urgent",
+      "chi2_score": 50.6,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.102,
+      "ham_doc_rate": 0.0011
+    },
+    {
+      "term": "nokia",
+      "chi2_score": 46.88,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0587,
+      "ham_doc_rate": 0.0004
+    },
+    {
+      "term": "com",
+      "chi2_score": 45.91,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0791,
+      "ham_doc_rate": 0.0018
+    },
+    {
+      "term": "reply",
+      "chi2_score": 44.21,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.1173,
+      "ham_doc_rate": 0.007
+    },
+    {
+      "term": "тб1",
+      "chi2_score": 41.99,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0561,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "tone",
+      "chi2_score": 40.89,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0434,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "guaranteed",
+      "chi2_score": 40.19,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0689,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "landline",
+      "chi2_score": 39.93,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0561,
+      "ham_doc_rate": 0.0004
+    },
+    {
+      "term": "50",
+      "chi2_score": 39.45,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0638,
+      "ham_doc_rate": 0.0011
+    },
+    {
+      "term": "cash",
+      "chi2_score": 39.03,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0893,
+      "ham_doc_rate": 0.003
+    },
+    {
+      "term": "win",
+      "chi2_score": 38.75,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.074,
+      "ham_doc_rate": 0.0007
+    },
+    {
+      "term": "ringtone",
+      "chi2_score": 38.49,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0332,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "awarded",
+      "chi2_score": 38.37,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0587,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "video",
+      "chi2_score": 35.34,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0485,
+      "ham_doc_rate": 0.0004
+    },
+    {
+      "term": "cs",
+      "chi2_score": 34.63,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.051,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "16",
+      "chi2_score": 34.56,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0485,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "contact",
+      "chi2_score": 33.17,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0816,
+      "ham_doc_rate": 0.0026
+    },
+    {
+      "term": "150ppm",
+      "chi2_score": 32.86,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0485,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "http",
+      "chi2_score": 32.63,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0332,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "won",
+      "chi2_score": 32.53,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0893,
+      "ham_doc_rate": 0.0033
+    },
+    {
+      "term": "chat",
+      "chi2_score": 32.12,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0536,
+      "ham_doc_rate": 0.0015
+    },
+    {
+      "term": "sms",
+      "chi2_score": 32.04,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0663,
+      "ham_doc_rate": 0.0026
+    },
+    {
+      "term": "apply",
+      "chi2_score": 31.64,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0408,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "tones",
+      "chi2_score": 31.61,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0332,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "draw",
+      "chi2_score": 29.1,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0587,
+      "ham_doc_rate": 0.0011
+    },
+    {
+      "term": "code",
+      "chi2_score": 28.89,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0459,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "valid",
+      "chi2_score": 28.06,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0434,
+      "ham_doc_rate": 0.0
+    },
+    {
+      "term": "unsubscribe",
+      "chi2_score": 27.89,
+      "p_value": 0.0,
+      "spam_doc_rate": 0.0332,
+      "ham_doc_rate": 0.0
+    }
+  ]
+}

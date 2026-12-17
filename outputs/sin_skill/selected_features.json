@@ -1,112 +1,117 @@
 {
-    "structural_features": [
-        "length",
-        "num_digits",
-        "num_caps",
-        "num_excl",
-        "num_quest",
-        "num_words"
-    ],
-    "approved_ngrams": [
-        "txt",
-        "www",
-        "mobile",
-        "claim",
-        "reply",
-        "text",
-        "free",
-        "service",
-        "com",
-        "uk",
-        "prize",
-        "150p",
-        "cash",
-        "win",
-        "urgent",
-        "min",
-        "new",
-        "stop",
-        "won",
-        "18",
-        "тб1",
-        "ringtone",
-        "chat",
-        "50",
-        "video",
-        "nokia",
-        "http",
-        "landline",
-        "sms",
-        "tones",
-        "message",
-        "customer",
-        "award",
-        "16",
-        "order",
-        "dating",
-        "ur",
-        "tone",
-        "services",
-        "content",
-        "contact",
-        "code",
-        "mins",
-        "cs",
-        "collect",
-        "info",
-        "10p",
-        "draw",
-        "apply",
-        "guaranteed",
-        "camera",
-        "receive",
-        "delivery",
-        "sexy",
-        "collection",
-        "awarded",
-        "rate",
-        "holiday",
-        "age",
-        "wap",
-        "dating service",
-        "mob",
-        "latest",
-        "000",
-        "games",
-        "150ppm",
-        "pobox",
-        "selected",
-        "selected receive",
-        "тб1000",
-        "network",
-        "sae",
-        "phone",
-        "shows",
-        "special",
-        "ac",
-        "sms ac",
-        "cost",
-        "link",
-        "orange",
-        "sex",
-        "po box",
-        "end",
-        "box",
-        "credit",
-        "тб5000",
-        "join",
-        "тб100",
-        "line",
-        "unsubscribe",
-        "expires",
-        "attempt",
-        "opt",
-        "20p",
-        "20p min",
-        "live",
-        "account statement",
-        "тб1 50",
-        "wk",
-        "user"
-    ]
+  "structural_features": [
+    "digit_count",
+    "upper_ratio",
+    "char_len",
+    "word_count",
+    "non_ascii_count",
+    "exclamation_count"
+  ],
+  "excluded_structural_features": [
+    {
+      "feature": "question_count",
+      "reason": "Signos de interrogación con Mutual Info inferior al umbral de 0.01."
+    },
+    {
+      "feature": "has_url",
+      "reason": "Mutual Information inferior al umbral de 0.01 (baja discriminación marginal)."
+    },
+    {
+      "feature": "has_currency",
+      "reason": "Presencia nula o marginal de símbolos monetarios válidos due to encoding/mojibake (Mutual Info < 0.01)."
+    },
+    {
+      "feature": "has_phone_or_code",
+      "reason": "Mutual Information inferior al umbral de 0.01 (baja discriminación marginal)."
+    }
+  ],
+  "approved_ngrams": [
+    "free",
+    "claim",
+    "prize",
+    "txt",
+    "mobile",
+    "urgent",
+    "stop",
+    "service",
+    "text",
+    "reply",
+    "nokia",
+    "com",
+    "tone",
+    "guaranteed",
+    "landline",
+    "cash",
+    "win",
+    "ringtone",
+    "awarded",
+    "video",
+    "contact",
+    "won",
+    "chat",
+    "sms",
+    "apply"
+  ],
+  "excluded_ngrams": [
+    {
+      "term": "150p",
+      "reason": "Tarifa puntual / costo de servicio corto sin especificidad general."
+    },
+    {
+      "term": "150ppm",
+      "reason": "Tarifa puntual / costo de servicio corto sin especificidad general."
+    },
+    {
+      "term": "18",
+      "reason": "Cifra numérica puntual sin especificidad semántica robusta para spam."
+    },
+    {
+      "term": "50",
+      "reason": "Cifra numérica puntual sin especificidad semántica robusta para spam."
+    },
+    {
+      "term": "16",
+      "reason": "Cifra numérica puntual sin especificidad semántica robusta para spam."
+    },
+    {
+      "term": "cs",
+      "reason": "Abreviatura ambigua / código de soporte corto."
+    },
+    {
+      "term": "http",
+      "reason": "Referencia genérica de protocolo web."
+    },
+    {
+      "term": "tones",
+      "reason": "Variante plural de tono ya representada por tone."
+    },
+    {
+      "term": "draw",
+      "reason": "Término genérico de sorteo de baja frecuencia específica."
+    },
+    {
+      "term": "code",
+      "reason": "Término genérico susceptible a falsos positivos en ham."
+    },
+    {
+      "term": "valid",
+      "reason": "Adjetivo genérico de validez temporal."
+    },
+    {
+      "term": "unsubscribe",
+      "reason": "Instrucción legal común también presente en ham corporativo."
+    },
+    {
+      "term": "www",
+      "reason": "Prefijo web ya cubierto por has_url estructural."
+    },
+    {
+      "term": "uk",
+      "reason": "Referencia geográfica regional genérica."
+    },
+    {
+      "term": "тб1",
+      "reason": "Secuencia corrupta por problemas de encoding (mojibake UTF-8)."
+    }
+  ]
 }

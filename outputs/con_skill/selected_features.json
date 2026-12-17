@@ -2,82 +2,89 @@
   "structural_features": [
     "digit_count",
     "has_phone_or_code",
-    "char_len",
     "upper_ratio",
+    "char_len",
     "word_count",
-    "has_currency",
-    "non_ascii_count",
-    "exclamation_count"
+    "exclamation_count",
+    "has_url"
+  ],
+  "excluded_structural_features": [
+    {
+      "feature": "non_ascii_count",
+      "reason": "Captura corrupción de encoding (mojibake тБ en lugar de £) propia del dataset histórico; generaría sesgo en producción a pesar de superar el umbral de MI."
+    },
+    {
+      "feature": "has_currency",
+      "reason": "Mutual Information menor a 0.01 (0.0024) porque los símbolos de moneda como £ están corrompidos como тБ en los datos históricos."
+    },
+    {
+      "feature": "question_count",
+      "reason": "Mutual Information menor a 0.01 (0.0050) y frecuencia superior en mensajes ham (0.301 vs 0.242)."
+    }
   ],
   "approved_ngrams": [
     "txt",
+    "www",
+    "prize",
     "claim",
     "free",
-    "www",
     "mobile",
-    "prize",
     "uk",
-    "service",
     "stop",
-    "reply",
-    "tone",
+    "service",
+    "text",
     "urgent",
     "nokia",
-    "win",
-    "guaranteed",
-    "ringtone",
     "com",
-    "cash",
-    "text",
-    "tones",
+    "reply",
+    "tone",
+    "guaranteed",
     "landline",
-    "contact",
+    "cash",
+    "win",
+    "ringtone",
     "awarded",
-    "won",
     "video",
-    "customer",
-    "collection",
-    "dating",
+    "contact",
     "http",
+    "won",
+    "chat",
+    "sms",
     "apply",
-    "award"
+    "tones",
+    "draw",
+    "code",
+    "valid",
+    "unsubscribe"
   ],
   "excluded_ngrams": [
     {
       "term": "150p",
-      "reason": "Tarifa específica de mensajes premium obsoleta y específica de campaña"
+      "reason": "Tarifa específica de campaña premium obsoleta (temporalidad / overfitting)."
     },
     {
       "term": "18",
-      "reason": "Restricción de edad específica de contenido comercial particular"
-    },
-    {
-      "term": "50",
-      "reason": "Número o valor monetario específico de una oferta concreta"
-    },
-    {
-      "term": "16",
-      "reason": "Número o edad específica de campaña publicitaria particular"
+      "reason": "Restricción de edad específica de campañas puntuales (overfitting)."
     },
     {
       "term": "тб1",
-      "reason": "Ruido por error de encoding del dataset original"
+      "reason": "Ruido por error de encoding (mojibake de £1)."
+    },
+    {
+      "term": "50",
+      "reason": "Cifra numérica puntual de campaña (overfitting)."
     },
     {
       "term": "cs",
-      "reason": "Abreviatura ambigua / código específico de servicio con bajo valor generalizable"
+      "reason": "Abreviatura opaca de servicio al cliente específica de campañas (overfitting)."
+    },
+    {
+      "term": "16",
+      "reason": "Restricción de edad numérica específica (overfitting)."
     },
     {
       "term": "150ppm",
-      "reason": "Tarifa específica obsoleta (150 pence per minute) sujeta a temporalidad"
-    },
-    {
-      "term": "тб1000",
-      "reason": "Ruido por error de encoding del dataset original"
-    },
-    {
-      "term": "000",
-      "reason": "Número aislado sin contexto semántico robusto (mejor capturado por structural_features)"
+      "reason": "Tarifa específica de campaña premium obsoleta (temporalidad / overfitting)."
     }
   ]
 }
